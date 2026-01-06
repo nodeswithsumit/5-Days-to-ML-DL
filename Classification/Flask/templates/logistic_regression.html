@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logistic Regression - Diabetes Predictor</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f7f6; color: #333; line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 600px; margin: auto; background: #fff; padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        h1 { color: #3498db; text-align: center; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input[type="number"] { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 16px; }
+        button { width: 100%; padding: 12px; border: none; border-radius: 5px; cursor: pointer; color: white; background: #3498db; font-weight: bold; font-size: 16px; transition: opacity 0.3s; }
+        button:hover { opacity: 0.8; }
+        .instruction { font-size: 0.9em; color: #7f8c8d; text-align: center; margin-bottom: 20px; }
+        .back-link { display: block; text-align: center; margin-top: 20px; color: #34495e; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Logistic Regression Lab</h1>
+        <p class="instruction">Predict Diabetes based on patient diagnostic measurements (Pima Indians Dataset).</p>
+        
+        <form action="/predict_diabetes" method="POST">
+            {% for feature in features %}
+            <div class="form-group">
+                <label for="{{ feature }}">{{ feature }}</label>
+                <input type="number" step="any" name="{{ feature }}" id="{{ feature }}" required placeholder="Enter {{ feature }}">
+            </div>
+            {% endfor %}
+
+            <button type="submit">Predict Outcome</button>
+        </form>
+        <a href="/" class="back-link">← Back to Dashboard</a>
+    </div>
+</body>
+</html>

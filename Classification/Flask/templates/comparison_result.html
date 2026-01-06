@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Comparison Results</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f7f6; color: #333; line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: auto; background: #fff; padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; text-align: center; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; border: 1px solid #ddd; text-align: left; }
+        th { background-color: #34495e; color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        .diagnosis { font-weight: bold; }
+        .malignant { color: #e74c3c; }
+        .benign { color: #27ae60; }
+        .back-btn { display: inline-block; margin-top: 20px; padding: 10px 25px; background: #34495e; color: white; text-decoration: none; border-radius: 5px; }
+        .input-summary { margin-top: 20px; background: #ecf0f1; padding: 15px; border-radius: 5px; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>All Models Comparison</h1>
+        
+        <div class="input-summary">
+            <strong>Input Data:</strong>
+            {% for feature, value in input_values %}
+                {{ feature|title }}: {{ value }} {% if not loop.last %}|{% endif %}
+            {% endfor %}
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Model Name</th>
+                    <th>Predicted Diagnosis</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for model_name, result in results.items() %}
+                <tr>
+                    <td>{{ model_name.replace('_', ' ').title() }}</td>
+                    <td class="diagnosis {{ 'malignant' if result == 'Malignant' else 'benign' }}">
+                        {{ result }}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <a href="/" class="back-btn">← Back to Dashboard</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f7f6; color: #333; line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 600px; margin: 100px auto; background: #fff; padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); text-align: center; }
+        h1 { color: #2c3e50; }
+        .result-box { margin: 30px 0; padding: 20px; background: #ecf0f1; border-radius: 10px; border-left: 5px solid #27ae60; }
+        .model-name { color: #7f8c8d; font-size: 0.9em; text-transform: uppercase; letter-spacing: 1px; }
+        .prediction { font-size: 1.5em; font-weight: bold; color: #27ae60; }
+        .back-btn { display: inline-block; margin-top: 20px; padding: 10px 25px; background: #34495e; color: white; text-decoration: none; border-radius: 5px; }
+        .input-summary { margin-top: 20px; text-align: left; background: #f9f9f9; padding: 15px; border-radius: 5px; font-size: 0.85em; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <p class="model-name">Model Used: {{ model_display_name }}</p>
+        <h1>Prediction Result</h1>
+        
+        <div class="result-box">
+            <p class="prediction">{{ prediction_text }}</p>
+        </div>
+
+        <div class="input-summary">
+            <strong>Inputs submitted:</strong>
+            <ul>
+                {% for feature, value in input_values %}
+                <li>{{ feature|title }}: {{ value }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <a href="/" class="back-btn">Try Another Model</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ML Classification Lab</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: #f4f7f6;
+        color: #333;
+        line-height: 1.6;
+        margin: 0;
+        padding: 20px;
+      }
+      .container {
+        max-width: 600px;
+        margin: auto;
+        background: #fff;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+      h1 {
+        color: #2c3e50;
+        text-align: center;
+      }
+      .form-group {
+        margin-bottom: 20px;
+      }
+      label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+      }
+      input[type="number"] {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 16px;
+      }
+      .model-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 20px;
+      }
+      button {
+        padding: 12px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        color: white;
+        font-weight: bold;
+        transition: opacity 0.3s;
+      }
+      .btn-lr {
+        background: #3498db;
+      }
+      .btn-knn {
+        background: #9b59b6;
+      }
+      .btn-nb {
+        background: #e67e22;
+      }
+      .btn-dt {
+        background: #2ecc71;
+      }
+      .btn-rf {
+        background: #1abc9c;
+      }
+      .btn-svm {
+        background: #34495e;
+      }
+      button:hover {
+        opacity: 0.8;
+      }
+      .instruction {
+        font-size: 0.9em;
+        color: #7f8c8d;
+        text-align: center;
+        margin-bottom: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Classification Models Dashboard</h1>
+      <p class="instruction">
+        Choose a model to predict outcomes.
+      </p>
+
+      <div style="text-align: center; margin-bottom: 30px;">
+        <a href="/logistic_regression" style="display: inline-block; padding: 12px 24px; background: #3498db; color: white; text-decoration: none; border-radius: 5px; font-weight: bold; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">Dedicated Logistic Regression Lab (Diabetes)</a>
+      </div>
+
+      <hr style="border: 0; border-top: 1px solid #eee; margin-bottom: 20px;">
+      <p class="instruction" style="font-weight: bold; color: #34495e;">Breast Cancer Model Tournament:</p>
+
+      <form id="predictionForm" method="POST">
+        {% for feature in features %}
+        <div class="form-group">
+          <label for="{{ feature }}">{{ feature|title }}</label>
+          <input
+            type="number"
+            step="any"
+            name="{{ feature }}"
+            id="{{ feature }}"
+            required
+            placeholder="Enter {{ feature }}"
+          />
+        </div>
+        {% endfor %}
+
+        <div class="model-grid">
+          <button
+            type="submit"
+            class="btn-lr"
+            onclick="this.form.action='/predict/logistic_regression'"
+          >
+            Logistic Regression
+          </button>
+          <button
+            type="submit"
+            class="btn-knn"
+            onclick="this.form.action='/predict/knn'"
+          >
+            KNN
+          </button>
+          <button
+            type="submit"
+            class="btn-nb"
+            onclick="this.form.action='/predict/naive_bayes'"
+          >
+            Naive Bayes
+          </button>
+          <button
+            type="submit"
+            class="btn-dt"
+            onclick="this.form.action='/predict/decision_tree'"
+          >
+            Decision Tree
+          </button>
+          <button
+            type="submit"
+            class="btn-rf"
+            onclick="this.form.action='/predict/random_forest'"
+          >
+            Random Forest
+          </button>
+          <button
+            type="submit"
+            class="btn-svm"
+            onclick="this.form.action='/predict/svm'"
+          >
+            SVM
+          </button>
+        </div>
+        <div style="margin-top: 15px;">
+            <button
+                type="submit"
+                style="width: 100%; background: #2c3e50;"
+                onclick="this.form.action='/predict_all'"
+            >
+                🚀 Run Full Comparison (All Models)
+            </button>
+        </div>
+      </form>
+    </div>
+  </body>
+</html>
